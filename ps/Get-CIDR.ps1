@@ -1,5 +1,5 @@
 <#
-  Get-CIDR.ps1
+  .NAME: Get-CIDR.ps1
   .Author: CoPilot and Harald Hauknes
   .Synopsis: Get information about a CIDR subnet and test IP membership.
   .Description:
@@ -104,9 +104,11 @@ if ($TestIP) {
 
         if ($inRange) {
             Write-Host "$TestIP is inside $CIDR" -ForegroundColor Green
+            exit 0
         }
         else {
             Write-Host "$TestIP is NOT inside $CIDR" -ForegroundColor Red
+            exit 1
         }
     }
     catch {
