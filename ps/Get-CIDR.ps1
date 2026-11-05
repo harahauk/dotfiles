@@ -9,6 +9,7 @@
   Usage:
   .Syntax .\Get-CIDR.ps1 -CIDR "
 #>
+[CmdletBinding()]
 param(
     [Parameter(Mandatory=$true)]
     [string]$CIDR,
@@ -36,7 +37,7 @@ function ConvertFrom-UInt32 {
 # Parse CIDR
 $parts = $CIDR.Split('/')
 if ($parts.Count -ne 2) {
-    throw "Invalid CIDR format. Example: 146.213.8.0/21"
+    throw "Invalid CIDR format: '$CIDR'. Example: '146.213.8.0/21'"
 }
 
 $networkIP = $parts[0]
@@ -75,18 +76,20 @@ else {
     $usableHosts = $totalIPs - 2
 }
 
-Write-Host ""
+#Write-Host ""
 Write-Host "CIDR Information" -ForegroundColor Cyan
 Write-Host "----------------"
 Write-Host ("CIDR            : {0}" -f $CIDR)
 Write-Host ("Network Address : {0}" -f $networkAddress)
 Write-Host ("Broadcast Addr  : {0}" -f $broadcastAddress)
 Write-Host ("Subnet Mask     : {0}" -f $subnetMask)
-Write-Host ("Prefix Length   : /{0}" -f $prefix)
 Write-Host ("First Usable IP : {0}" -f $firstHost)
 Write-Host ("Last Usable IP  : {0}" -f $lastHost)
 Write-Host ("Total Addresses : {0:N0}" -f $totalIPs)
-Write-Host ("Usable Hosts    : {0:N0}" -f $usableHosts)
+#if ($Verbose) {
+Write-Verbose ("Prefix Length   : /{0}" -f $prefix)
+Write-Verbose ("Usable Hosts    : {0:N0}" -f $usableHosts)
+#}
 
 if ($TestIP) {
 
