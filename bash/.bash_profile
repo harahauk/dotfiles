@@ -1,3 +1,7 @@
+# The following lines were added by Docker Desktop to add commands to your PATH.
+export PATH="$PATH:/Users/shad0t/.docker/bin"
+# End of Docker Desktop section.
+
 #!/bin/bash
 # Source defaults if system is Linux-based
 if [ -f "/etc/skel/.bashrc" ]; then
@@ -32,8 +36,16 @@ if [ -f "/opt/homebrew/opt/chruby/share/chruby/chruby.sh" ]; then
   chruby ruby-3.4.7
 fi
 
+# The next few lines were added by Homebrew.. i just slightly modded them to not execute if it was nothing in those paths
+# Setting PATH for Python 3.11
+if [ -f "/Library/Frameworks/Python.framework/Versions/3.11/bin" ]; then
+  PATH="/Library/Frameworks/Python.framework/Versions/3.11/bin:${PATH}"
+  export PATH
+fi
 # Setting PATH for Python 3.14
 if [ -f "/Library/Frameworks/Python.framework/Versions/3.14/bin" ]; then
   PATH="/Library/Frameworks/Python.framework/Versions/3.14/bin:${PATH}"
   export PATH
 fi
+
+
